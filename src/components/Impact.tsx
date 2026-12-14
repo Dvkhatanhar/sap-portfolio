@@ -1,4 +1,5 @@
-import { Award, Gauge, Receipt, Rocket, ShieldCheck, Store, TrendingUp, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Award, Gauge, Receipt, Rocket, ShieldCheck, Store, TrendingUp, type LucideIcon } from 'lucide-react';
+import { recognition } from '../data/recognition';
 import { portfolioData, type Achievement } from '../data/portfolio';
 import SectionHeading from './SectionHeading';
 import CountUp from './CountUp';
@@ -28,12 +29,12 @@ const sizes = {
 };
 
 export default function Impact() {
-  const { achievements, certifications } = portfolioData;
+  const { achievements } = portfolioData;
 
   return (
-    <section id="impact" className="py-14 sm:py-24" aria-label="Achievements and Impact">
+    <section id="impact" className="py-14 sm:py-24" aria-label="Impact">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading eyebrow="03 · Achievements & Impact" title="Enterprise outcomes, by the numbers">
+        <SectionHeading eyebrow="03 · Impact" title="Enterprise outcomes, by the numbers">
           Every figure below comes straight from delivered SAP S/4HANA work.
         </SectionHeading>
 
@@ -75,26 +76,23 @@ export default function Impact() {
             );
           })}
 
-          {/* Certifications are listed in full in the Education section, so this tile is desktop-only. */}
+          {/* Teaser for the Awards & Certifications section (desktop only; phones reach it by scrolling on). */}
           <Reveal className="col-span-2 hidden sm:block lg:col-span-4" delay={achievements.length * 70}>
-            <article className="glass glass-hover relative overflow-hidden p-6">
-              <div className="flex flex-wrap items-center gap-4">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold-400/15 text-gold-600 dark:text-gold-300">
-                  <Award className="h-5 w-5" aria-hidden />
+            <a
+              href="#recognition"
+              className="glass glass-hover group relative flex flex-wrap items-center gap-4 overflow-hidden p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-sapphire-500"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold-400/15 text-gold-600 dark:text-gold-300">
+                <Award className="h-5 w-5" aria-hidden />
+              </span>
+              <span>
+                <span className="block font-semibold text-slate-900 dark:text-white">
+                  {recognition.awards[0]?.title ?? 'Awards'} · {recognition.featuredCertifications[0]?.title ?? 'Certifications'}
                 </span>
-                <div>
-                  <h3 className="font-semibold text-slate-900 dark:text-white">{certifications.length} Professional Certifications</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">SAP SD, AI and consulting credentials</p>
-                </div>
-                <ul className="flex flex-wrap gap-2 sm:ml-auto">
-                  {certifications.map((c) => (
-                    <li key={c.name} className="rounded-lg border border-slate-200 bg-white/60 px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">
-                      {c.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+                <span className="block text-sm text-slate-600 dark:text-slate-400">See all awards, certifications and skill badges</span>
+              </span>
+              <ArrowRight className="ml-auto h-5 w-5 text-sapphire-500 transition-transform group-hover:translate-x-1" aria-hidden />
+            </a>
           </Reveal>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { portfolioData } from './data/portfolio';
+import { navItems } from './lib/nav';
 import { useTheme } from './hooks/useTheme';
 import { useActiveSection } from './hooks/useActiveSection';
 import Navbar from './components/Navbar';
@@ -7,6 +8,7 @@ import Hero from './components/Hero';
 import Engagements from './components/Engagements';
 import Timeline from './components/Timeline';
 import Impact from './components/Impact';
+import Recognition from './components/Recognition';
 import Skills from './components/Skills';
 import Education from './components/Education';
 import Contact from './components/Contact';
@@ -15,7 +17,7 @@ import ScrollExtras from './components/ScrollExtras';
 
 export default function App() {
   const { theme, toggle } = useTheme();
-  const sectionIds = useMemo(() => portfolioData.nav.map((n) => n.id), []);
+  const sectionIds = useMemo(() => navItems.map((n) => n.id), []);
   const active = useActiveSection(sectionIds);
 
   // Shared cross-highlight state: selecting a skill anywhere highlights matching roles and engagements everywhere.
@@ -81,6 +83,7 @@ export default function App() {
         <Engagements activeSkill={activeSkill} onClearSkill={() => setActiveSkill(null)} />
         <Timeline />
         <Impact />
+        <Recognition />
         <Skills activeSkill={activeSkill} onSelectSkill={setActiveSkill} />
         <Education />
         <Contact onCopyEmail={copyEmail} />

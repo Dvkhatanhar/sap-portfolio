@@ -27,7 +27,7 @@ export default function Skills({ activeSkill, onSelectSkill }: Props) {
   return (
     <section id="skills" className="py-14 sm:py-24" aria-label="SAP Ecosystem and Technical Skills">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading eyebrow="04 · SAP Ecosystem & Skills" title="Skills matrix, linked to real delivery" showTextOnMobile>
+        <SectionHeading eyebrow="05 · SAP Ecosystem & Skills" title="Skills matrix, linked to real delivery" showTextOnMobile>
           Tap any capability to see the roles and SAP engagements where it was applied.
         </SectionHeading>
 

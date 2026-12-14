@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import { navItems } from '../lib/nav';
 import type { Theme } from '../hooks/useTheme';
 
 interface Props {
@@ -11,7 +12,8 @@ interface Props {
 
 export default function Navbar({ active, theme, onToggleTheme }: Props) {
   const [open, setOpen] = useState(false);
-  const { nav, profile } = portfolioData;
+  const { profile } = portfolioData;
+  const nav = navItems;
 
   const ThemeIcon = theme === 'dark' ? Sun : Moon;
 

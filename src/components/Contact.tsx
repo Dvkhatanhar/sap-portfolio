@@ -147,7 +147,7 @@ export default function Contact({ onCopyEmail }: { onCopyEmail: () => void }) {
     <section id="contact" className="relative overflow-hidden py-14 sm:py-24" aria-label="Contact">
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-80 w-[700px] -translate-x-1/2 rounded-full bg-sapphire-600/15 blur-[120px]" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading eyebrow="06 · Let's Talk" title="Planning an S/4HANA rollout or hiring for SAP SD?">
+        <SectionHeading eyebrow="07 · Let's Talk" title="Planning an S/4HANA rollout or hiring for SAP SD?">
           Whether you're a recruiter, a client team scoping an Order-to-Cash initiative, or a fellow consultant —
           send a note and I'll get back to you.
         </SectionHeading>

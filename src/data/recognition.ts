@@ -60,7 +60,7 @@ export const recognition = {
   defaultBadgeIssuer: 'Deloitte skill badge',
 
   /** Extra badges not already in portfolioData.certifications. */
-  additionalBadges: [{ name: 'SAP Data Migration', issuer: 'Deloitte skill badge' }] as Badge[],
+  additionalBadges: [] as Badge[],
 
   /** Navigation entry for the section; inserted after "Impact". */
   nav: { id: 'recognition', label: 'Awards', after: 'impact' },

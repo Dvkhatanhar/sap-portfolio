@@ -104,3 +104,19 @@
   from { width: 0%; }
   to { width: 100%; }
 }
+
+/* Print / "Save as PDF": a clean, light, full-content version of the page */
+@media print {
+  :root { color-scheme: light; }
+  html { scroll-behavior: auto; }
+  body { background: #fff !important; color: #0f172a !important; }
+  header, .fixed, #contact form, [aria-label="Order-to-Cash steps"], button[aria-label$="process walkthrough"],
+  .grid-bg, [class*="blur-"] { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .glass { background: #fff !important; border-color: #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; break-inside: avoid; }
+  section { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+  /* Show every engagement card in a grid rather than a carousel */
+  #engagement-panel { display: grid !important; grid-template-columns: 1fr 1fr; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
+  #engagement-panel > article { width: auto !important; opacity: 1 !important; filter: none !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10px; color: #475569; }
+}

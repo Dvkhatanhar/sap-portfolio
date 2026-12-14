@@ -2,18 +2,9 @@ import { useRef, type PointerEvent, type ReactNode } from 'react';
 import { Award, BadgeCheck, Building2, CalendarCheck, ExternalLink, GraduationCap, Sparkles, Star, Trophy } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { recognition } from '../data/recognition';
+import { parseMonth } from '../lib/dates';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
-
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-
-/** "Nov 2026" → Date (1st of that month), or null if it can't be read. */
-function parseMonth(s?: string) {
-  const m = s?.trim().toLowerCase().match(/^([a-z]{3})[a-z]*\s+(\d{4})$/);
-  if (!m) return null;
-  const month = MONTHS.indexOf(m[1]);
-  return month === -1 ? null : new Date(Number(m[2]), month, 1);
-}
 
 /** Card that tilts slightly towards the pointer (mouse only, and not with reduced motion). */
 function TiltCard({ children, className }: { children: ReactNode; className: string }) {

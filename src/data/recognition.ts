@@ -38,7 +38,7 @@ export const recognition = {
       issuer: 'Deloitte India',
       date: 'Nov 2026',
       description:
-        'Recognised for contributions and performance during my first engagement at Deloitte: a 10-month SAP Greenfield implementation across 5 Go-Live Operating Units, one of India’s largest retail transformations.',
+        'Recognised for contributions and performance during my first engagement at Deloitte: a 10-month SAP S/4HANA Greenfield implementation, one of India’s largest retail transformations.',
       tags: ['Chargeback SD', 'Contract & Settlement Mgmt', 'Hypercare', 'Functional SPOC'],
     },
   ] as Award[],

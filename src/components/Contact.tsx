@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Copy, Download, Github, Linkedin, Loader2, Mail, MapPin, RotateCcw, Send } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import { site } from '../data/site';
 import SectionHeading from './SectionHeading';
 
 const inquiryTypes = ['Recruiter / Hiring', 'Client / SAP Project', 'Networking'] as const;
@@ -163,7 +164,7 @@ export default function Contact({ onCopyEmail }: { onCopyEmail: () => void }) {
           <button type="button" onClick={onCopyEmail} className="glass flex flex-col items-center gap-1 py-3 text-[11px] font-medium text-slate-700 dark:text-slate-200">
             <Copy className="h-4 w-4 text-sapphire-500" aria-hidden /> Copy
           </button>
-          <a href={profile.resumeUrl} download="Dev_Khatanhar_Resume.docx" className="glass flex flex-col items-center gap-1 py-3 text-[11px] font-medium text-slate-700 dark:text-slate-200">
+          <a href={site.resumePdfUrl} download={site.resumePdfName} className="glass flex flex-col items-center gap-1 py-3 text-[11px] font-medium text-slate-700 dark:text-slate-200">
             <Download className="h-4 w-4 text-gold-500" aria-hidden /> Resume
           </a>
         </div>
@@ -204,7 +205,7 @@ export default function Contact({ onCopyEmail }: { onCopyEmail: () => void }) {
               <button type="button" onClick={onCopyEmail} className="btn-ghost py-2.5 text-xs">
                 <Copy className="h-3.5 w-3.5" aria-hidden /> Copy Email
               </button>
-              <a href={profile.resumeUrl} download="Dev_Khatanhar_Resume.docx" className="btn-gold py-2.5 text-xs">
+              <a href={site.resumePdfUrl} download={site.resumePdfName} className="btn-gold py-2.5 text-xs">
                 <Download className="h-3.5 w-3.5" aria-hidden /> Resume
               </a>
             </div>

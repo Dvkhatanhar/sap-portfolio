@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowRight, BarChart3, Building2, Copy, Download, Github, Linkedin, Mail, MapPin, Pause, Play, Receipt, Scale, ShoppingCart, Truck,
+  ArrowRight, BadgeCheck, BarChart3, Building2, Copy, Download, Github, Linkedin, Mail, Pause, Play, Receipt, Scale, ShoppingCart, Trophy, Truck,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import { recognition } from '../data/recognition';
+import { site } from '../data/site';
 import { useTypewriter } from '../hooks/useTypewriter';
 import CountUp from './CountUp';
+import AtAGlance from './AtAGlance';
 
 /** Profile photo lives in /public. Replace the file to update it. */
 const PHOTO_SRC = '/dev-khatanhar.jpg';
@@ -22,6 +25,8 @@ const STEP_MS = 3800;
 export default function Hero({ onCopyEmail }: { onCopyEmail: () => void }) {
   const { profile } = portfolioData;
   const typed = useTypewriter(profile.rotatingRoles);
+  const award = recognition.awards[0];
+  const cert = recognition.featuredCertifications[0];
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [photoOk, setPhotoOk] = useState(true);
@@ -86,9 +91,25 @@ export default function Hero({ onCopyEmail }: { onCopyEmail: () => void }) {
             Billing and Settlement Management, from design through go-live support.
           </p>
 
-          <p className="mt-3 hidden items-center gap-1.5 text-sm text-slate-500 sm:flex dark:text-slate-400">
-            <MapPin className="h-4 w-4" aria-hidden /> {profile.location}
-          </p>
+          {/* Credentials up front: the strongest proof points a recruiter should see without scrolling */}
+          <div className="mt-4 flex flex-wrap gap-2">
+            {award && (
+              <a
+                href="#recognition"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-400/10 px-3 py-1.5 text-xs font-semibold text-gold-700 transition hover:bg-gold-400/20 dark:text-gold-300"
+              >
+                <Trophy className="h-3.5 w-3.5" aria-hidden /> {award.title.replace(/^.*?[–-]\s*/, '')} · {award.issuer.replace(/\s+India$/, '')} {award.date.split(' ').pop()}
+              </a>
+            )}
+            {cert && (
+              <a
+                href="#recognition"
+                className="inline-flex items-center gap-1.5 rounded-full border border-sapphire-500/40 bg-sapphire-500/10 px-3 py-1.5 text-xs font-semibold text-sapphire-700 transition hover:bg-sapphire-500/20 dark:text-cyan-300"
+              >
+                <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> {cert.title}
+              </a>
+            )}
+          </div>
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
             <a href="#engagements" className="btn-primary px-3 sm:px-5">
@@ -96,9 +117,8 @@ export default function Hero({ onCopyEmail }: { onCopyEmail: () => void }) {
               <span className="hidden sm:inline">Explore SAP Experience</span>
               <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
-            <a href={profile.resumeUrl} download="Dev_Khatanhar_Resume.docx" className="btn-gold px-3 sm:px-5">
-              <Download className="h-4 w-4" aria-hidden /> Resume
-              <span className="hidden sm:inline">Download</span>
+            <a href={site.resumePdfUrl} download={site.resumePdfName} className="btn-gold px-3 sm:px-5">
+              <Download className="h-4 w-4" aria-hidden /> Resume <span className="font-normal opacity-80">(PDF)</span>
             </a>
           </div>
 
@@ -157,8 +177,9 @@ export default function Hero({ onCopyEmail }: { onCopyEmail: () => void }) {
         </div>
       </div>
 
-      {/* Interactive Order-to-Cash stepper */}
-      <div className="relative mx-auto mt-10 max-w-6xl px-4 sm:mt-16 sm:px-6">
+      {/* Recruiter snapshot, then the interactive Order-to-Cash stepper */}
+      <div className="relative mx-auto mt-10 max-w-6xl space-y-4 px-4 sm:mt-16 sm:px-6">
+        <AtAGlance />
         <div
           className="glass p-4 sm:p-6"
           onMouseEnter={() => setPlaying(false)}

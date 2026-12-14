@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Briefcase, Building2, Calendar, ChevronDown, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { skillName } from '../lib/skills';
+import { durationLabel, totalSpan } from '../lib/dates';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
 
@@ -17,7 +18,7 @@ export default function Timeline() {
     <section id="experience" className="relative py-14 sm:py-24" aria-label="Career and Experience Timeline">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading eyebrow="02 · Career Timeline" title="Intern to Functional Analyst at Deloitte India">
-          Expand a role for the full delivery detail.
+          {totalSpan(experience)} at Deloitte India across SAP S/4HANA delivery. Expand a role for the full detail.
         </SectionHeading>
 
         <ol className="relative space-y-6 border-l border-slate-200 pl-6 sm:space-y-8 sm:pl-10 dark:border-white/10">
@@ -60,6 +61,7 @@ export default function Timeline() {
                       }`}
                     >
                       <Calendar className="h-3.5 w-3.5" aria-hidden /> {role.start} – {role.end}
+                      {durationLabel(role.start, role.end) && <span className="ml-1 opacity-70">· {durationLabel(role.start, role.end)}</span>}
                     </span>
                   </div>
 

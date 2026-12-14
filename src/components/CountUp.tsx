@@ -35,9 +35,13 @@ export default function CountUp({ value, duration = 1400 }: { value: string; dur
   if (!match) return <span>{value}</span>;
   return (
     <span ref={ref} aria-label={value}>
-      <span aria-hidden>
+      <span aria-hidden className="print:hidden">
         {n.toLocaleString('en-US')}
         {suffix}
+      </span>
+      {/* Printed pages and "Save as PDF" always show the final figure */}
+      <span aria-hidden className="hidden print:inline">
+        {value}
       </span>
     </span>
   );

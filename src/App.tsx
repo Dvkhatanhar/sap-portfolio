@@ -52,6 +52,24 @@ export default function App() {
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
+  // Always print in light mode: dark text on white paper, whatever theme the visitor uses.
+  useEffect(() => {
+    let wasDark = false;
+    const before = () => {
+      wasDark = document.documentElement.classList.contains('dark');
+      document.documentElement.classList.remove('dark');
+    };
+    const after = () => {
+      if (wasDark) document.documentElement.classList.add('dark');
+    };
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
+
   const copyEmail = useCallback(async () => {
     const email = portfolioData.profile.email;
     try {
@@ -91,7 +109,9 @@ export default function App() {
       <footer className="border-t border-slate-200 py-8 dark:border-white/5">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 dark:text-slate-500">
           <p>© {new Date().getFullYear()} {portfolioData.profile.name} · {portfolioData.profile.positioning}</p>
-          <p className="font-mono">SAP S/4HANA · SD · Order-to-Cash</p>
+          <p className="font-mono">
+            Last updated {new Date(__BUILD_DATE__).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+          </p>
         </div>
       </footer>
       <Toast message={toast} />

@@ -80,7 +80,7 @@ export const portfolioData = {
       'Business Process Optimisation',
     ],
     summary:
-      'SAP SD Analyst with Big 4 experience delivering large-scale Retail Greenfield implementations in SAP S/4HANA environments. With SAP SD as a foundational base skill, offers deep expertise in Order-to-Cash (O2C), Pricing, Billing, and Master Data Management. Certified in AI methodologies, bringing cross-module proficiency across SD, MM, and SCM workflows to drive EDI integration, optimize sales processes, and deliver scalable enterprise solutions.',
+      'SAP SD Analyst with Big 4 experience delivering large-scale Retail Greenfield implementations across 1,000+ stores in SAP S/4HANA environments. Grounded in SAP SD as a core functional skill, bringing hands-on expertise in Order-to-Cash (O2C), Settlement Management, Pricing, Billing, and Master Data Management. SAP Certified Joule Studio Developer with cross-module proficiency across SD, MM, and SCM workflows to drive EDI integration, AI-enabled automation, and scalable enterprise delivery.',
     heroStats: [
       { value: '4', label: 'Greenfield Go-Lives' },
       { value: '1,000+', label: 'Retail Stores Supported' },
@@ -113,8 +113,9 @@ export const portfolioData = {
     { id: 'greenfield', name: 'Greenfield Implementations', category: 'tools' },
     { id: 'agile', name: 'Agile / Scrum', category: 'tools' },
     { id: 'azure', name: 'Microsoft Azure (Bug Tracking)', category: 'tools' },
-    { id: 'SAP Reporting', name: 'SAP Reporting', category: 'tools' },
+    { id: 'powerbi', name: 'Power BI', category: 'tools' },
     { id: 'excel', name: 'Advanced MS Excel', category: 'tools' },
+    { id: 'joule', name: 'SAP Joule Studio', category: 'tools' },
     { id: 'big4', name: 'Big 4 Consulting', category: 'tools' },
   ] as Skill[],
 
@@ -140,7 +141,7 @@ export const portfolioData = {
           metric: '4 Go-Lives · 1,000+ stores · 50,000+ docs',
         },
         {
-          text: 'Achieved Zero critical post-launch defects on custom SAP SD reports by directly collaborating with offshore ABAP developers and establishing rigorous business logic validation.',
+          text: 'Achieved zero critical post-launch defects on custom SAP SD reports by directly collaborating with offshore ABAP developers and establishing rigorous business logic validation.',
           metric: 'Zero critical defects',
         },
         {
@@ -150,13 +151,13 @@ export const portfolioData = {
           text: 'Ensured seamless downstream integration (SD-MM) by spearheading comprehensive System Integration Testing (SIT) and User Acceptance Testing (UAT) workshops for enterprise end-users.',
         },
         {
-          text: 'Enhanced executive decision-making capabilities by designing dynamic SAP SD Reports and executive line charts to visualise core sales data and defect lifecycles.',
+          text: 'Enhanced executive decision-making capabilities by designing dynamic Power BI dashboards and executive line charts to visualise core sales data and defect lifecycles.',
         },
       ],
       skills: [
         'sd', 'o2c', 'pricing', 'billing', 'settlement', 'chargeback', 'sdmm', 'scm',
         'custom-reports', 'abap-collab', 'logic-validation', 'sit', 'uat', 'hypercare',
-        's4hana', 'greenfield', 'agile', 'azure', 'SAP Reporting', 'big4',
+        's4hana', 'greenfield', 'agile', 'azure', 'powerbi', 'big4',
       ],
     },
     {
@@ -172,11 +173,11 @@ export const portfolioData = {
           text: 'Streamlined master data management workflows by effectively gathering and analysing critical sales process requirements during initial project scoping.',
         },
         {
-          text: 'Decreased reporting turnaround times by 40% by refining logic, including dynamic formatting, to track configuration milestones.',
+          text: 'Decreased reporting turnaround times by 40% using advanced MS Excel functions, including dynamic formatting and PivotTables, to track configuration milestones.',
           metric: '40% faster reporting',
         },
       ],
-      skills: ['sd', 'mdm', 'requirements', 'SAP Reporting', 'big4'],
+      skills: ['sd', 'mdm', 'requirements', 'excel', 'big4'],
     },
   ] as Role[],
 
@@ -238,18 +239,18 @@ export const portfolioData = {
       skills: ['sd', 'hypercare', 'azure', 'agile'],
     },
     {
-      id: 'SAP Reporting-dashboards',
-      title: 'Executive SAP Reporting Dashboards',
+      id: 'powerbi-dashboards',
+      title: 'Executive Power BI Dashboards',
       category: 'technical',
       roleId: 'deloitte-analyst',
       challenge:
         'Leadership needed a clear view of core sales data and defect lifecycles across the implementation.',
       solution:
-        'Designed dynamic SAP Reporting dashboards and executive line charts to visualise core sales data and defect lifecycles.',
-      modules: ['SAP Reporting', 'Sales Data', 'Defect Analytics'],
+        'Designed dynamic Power BI dashboards and executive line charts to visualise core sales data and defect lifecycles.',
+      modules: ['Power BI', 'Sales Data', 'Defect Analytics'],
       impact: 'Enhanced executive decision-making capabilities.',
-      metric: { value: 'Excellent ', label: 'decision support' },
-      skills: ['SAP Reporting', 'sd', 'hypercare'],
+      metric: { value: 'Power BI', label: 'executive dashboards & line charts' },
+      skills: ['powerbi', 'sd', 'hypercare'],
     },
     {
       id: 'mdm-scoping',
@@ -291,7 +292,7 @@ export const portfolioData = {
     { value: '4', label: 'Greenfield Go-Lives', detail: 'Major SAP S/4HANA Retail Greenfield implementations delivered at Deloitte India.', icon: 'rocket', size: 'lg', accent: 'sapphire' },
     { value: '50,000+', label: 'Invoices & POs', detail: 'Processed for Chargeback sales through configured Settlement Management.', icon: 'receipt', size: 'md', accent: 'gold' },
     { value: '1,000+', label: 'Stores Supported', detail: 'Retail stores across India running on the O2C processes delivered.', icon: 'store', size: 'md', accent: 'cyan' },
-    { value: 'ZERO', label: 'Critical Defects', detail: 'Zero critical post-launch defects on custom SAP SD reports.', icon: 'shield', size: 'sm', accent: 'cyan' },
+    { value: 'Zero', label: 'Critical Defects', detail: 'Zero critical post-launch defects on custom SAP SD reports.', icon: 'shield', size: 'sm', accent: 'cyan' },
     { value: '40%', label: 'Faster Reporting', detail: 'Reporting turnaround cut using advanced Excel and PivotTables.', icon: 'gauge', size: 'sm', accent: 'gold' },
     { value: 'Intern → Analyst', label: 'Deloitte India', detail: 'Moved from SAP SD Intern (July 2025) to SAP Functional Analyst (Jan 2026).', icon: 'trending', size: 'md', accent: 'sapphire' },
   ] as Achievement[],

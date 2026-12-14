@@ -17,7 +17,7 @@ const o2cFlow = [
   { icon: Truck, label: 'Delivery', code: 'SD ⇄ MM', detail: 'Downstream SD–MM integration validated through SIT and UAT workshops with enterprise end-users.' },
   { icon: Receipt, label: 'Billing', code: 'Pricing', detail: 'Pricing and Billing within the Order-to-Cash design, delivered across 4 major Greenfield Go-Lives.' },
   { icon: Scale, label: 'Settlement', code: 'Chargeback', detail: 'Settlement Management configured for Chargeback sales, processing 50,000+ invoices and POs.' },
-  { icon: BarChart3, label: 'Insights', code: 'SAP Reporting', detail: 'Custom SD reports with zero critical post-launch defects, plus executive dashboards on sales data and defect lifecycles.' },
+  { icon: BarChart3, label: 'Insights', code: 'Power BI', detail: 'Custom SD reports with zero critical post-launch defects, plus executive Power BI dashboards on sales data and defect lifecycles.' },
 ];
 
 const STEP_MS = 3800;

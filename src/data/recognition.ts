@@ -33,7 +33,7 @@ export interface Badge {
 export const recognition = {
   awards: [
     {
-      title: 'Dot of Fame – Rising Star Award',
+      title: 'Dot of Fame – Rising Star (Rising Roar) Award',
       subtitle: 'Technology & Transformation (T&T)',
       issuer: 'Deloitte India',
       date: 'Nov 2026',

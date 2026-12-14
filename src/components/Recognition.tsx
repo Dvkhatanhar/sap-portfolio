@@ -165,7 +165,12 @@ export default function Recognition() {
             <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
               <Award className="h-4 w-4 text-gold-500" aria-hidden /> Skill badges & training
             </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+            <ul
+              className={`mt-4 grid gap-2 sm:gap-3 ${
+                // Fit the row to the number of badges so there are no empty slots.
+                badges.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : badges.length % 2 === 0 && badges.length < 4 ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-4'
+              }`}
+            >
               {badges.map((b) => (
                 <li
                   key={b.name}
